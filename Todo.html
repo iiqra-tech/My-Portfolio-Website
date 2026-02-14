@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <!-- font link -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="todo.css">
+
+       <!-- *****css***** -->
+    <style>
+  *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+body{
+    height: 100vh;
+    display: grid;
+    grid-template-columns:700px 550px;
+    align-items: center;
+    padding: 0px 40px ;
+    justify-content: center;
+    gap:0px 20px;
+    background-color:#0B5ED7;   /* professional blue */
+}
+.to{
+    background-color:#F8FAFF;   /* soft white-blue */
+    border-radius: 18px;
+    box-shadow: 5px 5px  5px grey;
+    animation: leftside 2s ease-in;
+    padding: 40px;
+ }
+.right{
+  padding: 60px;
+  animation: rightside 2s ease-in;
+}
+/* animaion */
+@keyframes leftside {
+  from{
+   transform: translateX(-120%);
+  }
+  to{
+   transform: translateX(0%);
+  }
+}
+@keyframes rightside {
+  from{
+   transform: translateX(120%);
+  }
+  to{
+   transform: translateX(0%);
+  }
+}
+input, textarea, .taskItem{
+    width: 100%;
+    padding: 15px;
+    border: none;
+    font-size: 20px;
+    display: flex;
+    background-color: white;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.2);
+}
+textarea{
+    padding-bottom: 50px;
+    margin-bottom: 20px;
+}
+input, textarea:focus{
+  outline: none;
+}
+#todo{
+  margin-bottom: 30px;
+}
+/* add button */
+#add{
+    padding: 15px;
+    width: 100%;
+    font-size: 16px;
+    cursor: pointer;
+    color: white;
+    background-color:#0B5ED7;
+    border: none; transition: 0.2s ease;
+}
+#add:hover{
+  transform: translatey(5px);
+  font-size:18px ;
+  font-weight: 600;
+}
+.taskItem{
+    width: 100%;
+    /* border: 1px solid ; */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10px;
+    margin-top: 20px;
+
+    /* background-color: whitesmoke; */
+
+}
+.build{
+  color: white;
+  font-size: 80px;
+}
+span{
+  color: rgb(245, 116, 69);
+}
+.js{
+  color: white;
+  font-size: 30px;
+  word-spacing: 2px;
+  margin-top: 10px;
+}
+.check, .dltbtn{
+  color: blue;
+  height: 30px;
+  width: 30px;margin-right: 10px;
+  /* border: 2px solid; */
+}
+.title{
+  margin-bottom: 10px;
+}
+.desc{
+  font-size: 14px;
+}
+.completed{
+  text-decoration: line-through;
+  color: grey;
+}
+
+/* --- Desktop Default Already Fine --- */
+
+
+/* -------- Tablet (1024px tak) -------- */
+@media (max-width: 1024px) {
+  body{
+    grid-template-columns: 1fr;
+    height: auto;
+    padding: 0px 20px;
+    gap: 20px;
+  }
+
+  .right{
+    order: 1;
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+  }
+
+  .to{
+    order: 2;
+    width: 80%;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  .build{
+    font-size: 50px;
+  }
+}
+
+
+/* -------- Mobile (768px & below) -------- */
+@media (max-width: 768px) {
+  body{
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  .right{
+    padding: 10px;
+  }
+
+  .build{
+    font-size: 50px;
+  }
+
+  .js{
+    font-size: 18px;
+  }
+
+  input, textarea{
+    font-size: 16px;
+  }
+
+  #add{
+    font-size: 14px;
+  }
+
+  .taskItem{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .box{
+    margin-top: 10px;
+  }
+}
+
+@media (max-width:320px){
+   .to{
+    width: 100%;
+  }
+}
+
+
+
+    </style>
+</head>
+
+       <!-- *****html***** -->
+<body>
+    <div class="card  to">
+    <h2 id="todo">Task Manager</h2>
+    <input type="text" id="tasktittle" placeholder="Enter a Task..."><br>
+    <textarea type="text" id="taskdesc" placeholder="Enter a description..."></textarea>
+    <button id="add" onclick="todoadd()">Add</button>
+    <ul id="todolist">
+        </div>
+        
+    </ul>
+    <div class="card right">
+      <h1 class="build">Build <br> <span>To-Do </span>List</h1>
+      <p class="js">With JavaScript</p>
+    </div>
+</body>
+
+        <!-- *****javascript***** -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  let tasktittle = document.getElementById("tasktittle");
+  let taskdesc = document.getElementById("taskdesc");
+  let todoadd = document.getElementById("add");
+  let todolist = document.getElementById("todolist");
+  todoadd.addEventListener("click", () => {
+    let title = tasktittle.value;
+    let desc = taskdesc.value;
+
+    if (title === "" || desc === "") {
+      alert("please enter both task title and description.");
+      return;
+    }
+
+    const taskItem = document.createElement("li");
+    taskItem.classList.add("taskItem");
+
+    taskItem.innerHTML = `
+      <div class="task-content">
+        <h3 class="title">${title}</h3>
+        <p class="desc">${desc}</p>
+      </div>
+      <div class="box">
+        <button class="check type="button">✔</button>
+        <button class="dltbtn">❌</button>
+      </div>
+    `;
+    todolist.appendChild(taskItem);
+
+       let completebtn = taskItem.querySelector(".check");  
+    let delbtn = taskItem.querySelector(".dltbtn");
+
+
+    delbtn.addEventListener("click", () => {
+      taskItem.remove();
+    });
+
+    completebtn.addEventListener("click", () => {
+  taskItem.querySelector(".task-content")
+          .classList.toggle("completed");
+});
+
+
+    tasktittle.value = "";
+    taskdesc.value = "";
+  });
+
+});
+</script>
+</html>
